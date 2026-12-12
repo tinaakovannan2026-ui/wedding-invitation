@@ -236,11 +236,17 @@ function showWeddingScreen(screenToShow) {
 }
 
 /* Temple welcome → Vinayagar welcome */
-
-const coupleContinueBtn = $("coupleContinueBtn");
-
 if (coupleContinueBtn) {
-  coupleContinueBtn.addEventListener("click", () => {
+  coupleContinueBtn.addEventListener("click", async () => {
+
+    if (weddingMusic && weddingMusic.paused) {
+      try {
+        await weddingMusic.play();
+      } catch (error) {
+        console.log("Music playback failed:", error);
+      }
+    }
+
     showWeddingScreen(welcomeScreen);
   });
 }
@@ -289,10 +295,6 @@ const weddingMusic = $("weddingMusic");
 
 if (weddingMusic) {
   weddingMusic.volume = 0.4;
-
-  window.addEventListener("load", () => {
-    weddingMusic.play().catch((error) => {
-      console.log("Browser blocked autoplay:", error);
-    });
-  });
+  weddingMusic.loop = true;
 }
+
