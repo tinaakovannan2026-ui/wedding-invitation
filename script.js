@@ -27,7 +27,7 @@ const eventData = {
     venue: "மணமகன் / மணமகள் இல்லம்",
     venuePending: false,
     mapLink: "https://maps.app.goo.gl/ouPfBD2yQorcWBhm8?g_st=aw",
-    image: "assets/images/pandhakal.png",
+    image: "pandhakal.png",
     icon: "🌿"
   },
 
@@ -43,7 +43,7 @@ const eventData = {
     tamilDescription:
       "சஹரிஷ் மற்றும் பிருந்தாவின் திருமண வரவேற்பு விழாவில் குடும்பத்தினருடனும் நண்பர்களுடனும் கலந்து கொண்டு மணமக்களை வாழ்த்திட அன்புடன் அழைக்கிறோம்.",
     venue: MAIN_VENUE,
-    image: "assets/images/reception.png",
+    image: "reception.png",
     icon: "🪔"
   },
 
@@ -59,7 +59,7 @@ const eventData = {
     tamilDescription:
       "ஸ்ரீ ஜனனி மியூசிக் வழங்கும் இனிய இன்னிசை நிகழ்ச்சியில் கலந்து கொண்டு இசைமழையில் நனையுங்கள்.",
     venue: MAIN_VENUE,
-    image: "assets/images/musicshow.jpeg",
+    image: "musicshow.jpeg",
     icon: "🎶"
   },
 
@@ -75,7 +75,7 @@ const eventData = {
     tamilDescription:
       "இறையருளுடன் நடைபெறும் சஹரிஷ் மற்றும் பிருந்தாவின் திருமண மங்கள நிகழ்வில் கலந்து கொண்டு மணமக்களை ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்.",
     venue: MAIN_VENUE,
-    image: "assets/images/muhurtham.jpeg",
+    image: "muhurtham.jpeg",
     icon: "🪔"
   }
 };
