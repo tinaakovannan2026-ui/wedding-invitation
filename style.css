@@ -1851,3 +1851,12 @@ button {
   color: #4A202B !important;
   text-shadow: none !important;
 }
+
+
+.eyebrow {
+  color: #4A202B !important;
+  opacity: 1 !important;
+  font-weight: 600;
+  text-shadow: none !important;
+}
+
