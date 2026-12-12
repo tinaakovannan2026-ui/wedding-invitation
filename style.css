@@ -1,0 +1,2418 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+:root {
+  --maroon: #270d16;
+  --deep-maroon: #16070d;
+  --wine: #4b1727;
+  --gold: #d8b46a;
+  --light-gold: #f2dfaa;
+  --cream: #fff5df;
+  --muted-cream: #e8d8b8;
+  --tamil-font: "Noto Serif Tamil", serif;
+  --display-font: "Cinzel", serif;
+  --body-font: "Playfair Display", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  background: var(--deep-maroon);
+  font-family: var(--body-font);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+.ambient-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(130, 70, 40, .18), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(126, 80, 32, .15), transparent 35%),
+    var(--deep-maroon);
+}
+
+/* SCREEN CONTROL */
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.welcome-screen {
+  position: relative;
+  min-height: 100svh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at center, rgba(106, 48, 46, .48), transparent 62%),
+    linear-gradient(145deg, #18070e, #3a101f 55%, #17070d);
+}
+
+.welcome-screen::before,
+.welcome-screen::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.welcome-screen::before {
+  inset: 14px;
+  border: 1px solid rgba(216, 180, 106, .55);
+  outline: 1px solid rgba(216, 180, 106, .2);
+  outline-offset: 7px;
+}
+
+.welcome-screen::after {
+  inset: 28px;
+  border: 1px solid rgba(216, 180, 106, .18);
+}
+
+
+/* =========================================
+   PREMIUM ORIGINAL FRAME — COLOUR RESTORE
+========================================= */
+
+.welcome-frame-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.welcome-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+  opacity: 1;
+  mix-blend-mode: normal;
+  filter: none;
+  transform: none;
+}
+
+/* Keep welcome content above the frame */
+.temple-welcome-content,
+.welcome-content {
+  position: relative;
+  z-index: 3;
+}
+
+.temple-welcome-content,
+.welcome-content {
+  position: relative;
+  z-index: 3;
+  width: min(90%, 620px);
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.temple-welcome-content {
+  margin-top: 4vh;
+}
+
+.eyebrow,
+.couple-welcome-small {
+  color: var(--light-gold);
+  font-family: var(--display-font);
+  font-size: .72rem;
+  letter-spacing: .24em;
+  line-height: 1.8;
+}
+
+.temple-welcome-content h1 {
+  margin: 14px 0;
+  color: var(--light-gold);
+  font-family: var(--display-font);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, .6);
+}
+
+.weds-text {
+  display: block;
+  margin: 10px 0;
+  color: var(--cream);
+  font-family: var(--display-font);
+  font-size: .9rem;
+  letter-spacing: .5em;
+}
+
+.welcome-date {
+  margin-top: 24px;
+  color: var(--light-gold);
+  font-family: var(--display-font);
+  font-size: 1.15rem;
+  letter-spacing: .2em;
+}
+
+.welcome-date span {
+  padding: 0 8px;
+  color: var(--gold);
+}
+
+.divine-cutout {
+  width: min(52vw, 650px);
+  max-height: 82%;
+  object-fit: contain;
+  object-position: center bottom;
+  bottom: 25px;
+}
+
+.shiva-cutout {
+  left: 0;
+  animation: enterLeft 1.5s ease both;
+}
+
+.parvati-cutout {
+  right: 0;
+  animation: enterRight 1.5s ease both;
+}
+
+
+@media (max-width: 700px) {
+  .divine-cutout {
+    width: 43vw;
+    max-height: 70%;
+    opacity: .95;
+  }
+}
+
+
+.shiva-cutout {
+  left: 0;
+  animation: shivaWalk 3s ease-in-out both;
+}
+
+.parvati-cutout {
+  right: 0;
+  animation: parvatiWalk 3s ease-in-out both;
+}
+
+@keyframes shivaWalk {
+  0% {
+    transform: translate(-100%, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate(-65%, -5px);
+  }
+  50% {
+    transform: translate(-40%, 0);
+  }
+  65% {
+    transform: translate(-15%, -5px);
+  }
+  80%, 100% {
+    transform: translate(0, -12px);
+    opacity: 1;
+  }
+}
+
+@keyframes parvatiWalk {
+  0% {
+    transform: translate(100%, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate(65%, -5px);
+  }
+  50% {
+    transform: translate(40%, 0);
+  }
+  65% {
+    transform: translate(15%, -5px);
+  }
+  80%, 100% {
+    transform: translate(0, -10px);
+    opacity: 1;
+  }
+}
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 24px auto;
+  color: var(--gold);
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  width: 65px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.ornament-divider::after {
+  transform: rotate(180deg);
+}
+
+.gold-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 13px 28px;
+  border: 1px solid var(--light-gold);
+  border-radius: 2px;
+  color: #32131a;
+  background: linear-gradient(135deg, #f3dfa8, #c99d50 55%, #f0d99e);
+  box-shadow: 0 7px 25px rgba(0, 0, 0, .25), inset 0 1px rgba(255,255,255,.6);
+  font-family: var(--display-font);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+
+.gold-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  filter: brightness(1.06);
+}
+
+.gold-button:focus-visible,
+.event-card:focus-visible {
+  outline: 2px solid var(--light-gold);
+  outline-offset: 5px;
+}
+
+.vinayagar-screen {
+  flex-direction: column;
+  justify-content: center;
+}
+
+.welcome-decoration {
+  position: absolute;
+  top: 6%;
+  color: var(--gold);
+  font-size: 1.3rem;
+  letter-spacing: 1.5rem;
+}
+
+.welcome-content {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.tamil-blessing,
+.welcome-subtitle,
+.welcome-footer {
+  font-family: var(--tamil-font);
+  color: var(--light-gold);
+}
+
+.tamil-blessing {
+  font-size: 1.05rem;
+}
+
+.vinayagar-container {
+  display: grid;
+  place-items: center;
+  height: clamp(190px, 34vh, 310px);
+  margin: 8px auto 14px;
+}
+
+.vinayagar-image {
+  width: auto;
+  height: 100%;
+  max-width: min(75vw, 280px);
+  object-fit: contain;
+  filter: drop-shadow(0 10px 25px rgba(0,0,0,.45));
+}
+
+.welcome-title {
+  margin: 12px 0 8px;
+  color: var(--light-gold);
+  font-family: var(--display-font);
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  font-weight: 500;
+}
+
+.welcome-subtitle {
+  font-size: 1rem;
+}
+
+.welcome-description {
+  max-width: 390px;
+  margin: 0 auto 25px;
+  color: var(--muted-cream);
+  line-height: 1.8;
+}
+
+.invitation-button {
+  flex-direction: column;
+  gap: 5px;
+  min-width: 240px;
+}
+
+.button-tamil {
+  font-family: var(--tamil-font);
+  font-size: .85rem;
+}
+
+.invitation-button b {
+  position: absolute;
+  margin-left: 205px;
+}
+
+.welcome-footer {
+  position: absolute;
+  bottom: 28px;
+  font-size: .9rem;
+}
+
+/* MAIN INVITATION */
+
+.main-screen {
+  display: none;
+  min-height: 100vh;
+}
+
+.main-screen.active {
+  display: block;
+}
+
+.main-background {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #210b13;
+  isolation: isolate;
+}
+
+.divine-background-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(rgba(31, 8, 17, .82), rgba(31, 8, 17, .91)),
+    url("assets/images/shiva-parvathi.jpg") center top / cover fixed;
+  opacity: .9;
+}
+
+.main-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(133, 82, 44, .2), transparent 45%),
+    linear-gradient(180deg, rgba(28, 7, 15, .2), rgba(28, 7, 15, .75));
+}
+
+.main-content {
+  width: min(100% - 30px, 1120px);
+  margin: 0 auto;
+  padding: 65px 0 35px;
+}
+
+.main-header,
+.couple-section,
+.section-heading,
+.invitation-footer {
+  text-align: center;
+}
+
+.header-blessing,
+.main-header h2,
+.invitation-tamil,
+.couple-tamil,
+.date-tamil,
+.section-heading p,
+.venue-card > p,
+.invitation-footer h3 {
+  font-family: var(--tamil-font);
+}
+
+.header-blessing {
+  color: var(--light-gold);
+  font-size: 1rem;
+}
+
+.header-ornament,
+.footer-ornament {
+  display: block;
+  margin: 12px auto;
+  color: var(--gold);
+  font-size: 1.4rem;
+}
+
+.main-header h1 {
+  margin: 10px 0;
+  color: var(--light-gold);
+  font-family: var(--display-font);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+
+.main-header h2 {
+  margin: 8px 0;
+  color: var(--muted-cream);
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.couple-section {
+  padding: 55px 10px 25px;
+}
+
+.invitation-line {
+  color: var(--muted-cream);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.invitation-tamil {
+  color: var(--light-gold);
+  font-size: .95rem;
+}
+
+.couple-names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 25px 0 5px;
+}
+
+.couple-names h2 {
+  margin: 0;
+  color: var(--light-gold);
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  font-weight: 400;
+  text-shadow: 0 4px 25px rgba(0,0,0,.5);
+}
+
+.couple-and {
+  color: var(--gold);
+  font-family: var(--display-font);
+  font-size: 2rem;
+}
+
+.couple-tamil {
+  color: var(--muted-cream);
+  font-size: 1.1rem;
+}
+
+.wedding-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px auto 8px;
+  padding: 12px 28px;
+  border-top: 1px solid rgba(216,180,106,.6);
+  border-bottom: 1px solid rgba(216,180,106,.6);
+  color: var(--light-gold);
+  font-family: var(--display-font);
+}
+
+.date-day {
+  font-size: 3rem;
+}
+
+.date-month p {
+  margin: 3px;
+  font-size: .85rem;
+  letter-spacing: .2em;
+}
+
+.date-tamil {
+  color: var(--muted-cream);
+  font-size: .9rem;
+}
+
+.couple-portrait-section {
+  display: flex;
+  justify-content: center;
+  padding: 25px 0 55px;
+}
+
+.portrait-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(85%, 430px);
+  min-height: 190px;
+  border: 1px solid rgba(216,180,106,.5);
+  background: linear-gradient(135deg, rgba(82,35,43,.7), rgba(26,9,16,.8));
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+  color: var(--muted-cream);
+  text-align: center;
+}
+
+.portrait-placeholder p {
+  font-family: var(--display-font);
+  letter-spacing: .1em;
+}
+
+.portrait-placeholder > span:not(.portrait-ornament) {
+  font-family: var(--tamil-font);
+}
+
+.portrait-ornament {
+  color: var(--gold);
+}
+
+/* SECTION HEADINGS */
+
+.events-section,
+.venue-section {
+  padding: 35px 0 55px;
+}
+
+.section-heading {
+  margin-bottom: 28px;
+}
+
+.section-heading > span {
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.section-heading h2 {
+  margin: 8px 0 4px;
+  color: var(--light-gold);
+  font-family: var(--display-font);
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 500;
+}
+
+.section-heading p {
+  margin: 7px 0;
+  color: var(--muted-cream);
+  font-size: .95rem;
+}
+
+.events-hint {
+  margin: -10px 0 25px;
+  color: rgba(255,245,223,.7);
+  text-align: center;
+  font-size: .85rem;
+  font-style: italic;
+}
+
+/* EVENT FLIP CARDS */
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.event-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 285px;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
+  perspective: 1200px;
+  text-align: center;
+}
+
+.event-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 285px;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .85s cubic-bezier(.2,.7,.2,1);
+}
+
+.event-card.is-flipped .event-card-inner {
+  transform: rotateY(180deg);
+}
+
+.event-card-front,
+.event-card-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 20px;
+  overflow: hidden;
+  border: 1px solid rgba(216,180,106,.75);
+  border-radius: 5px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 12px 32px rgba(0,0,0,.3);
+}
+
+.event-card-front {
+  background:
+    linear-gradient(180deg, rgba(27,8,15,.3), rgba(27,8,15,.9)),
+    var(--event-image) center / cover no-repeat,
+    linear-gradient(135deg, #5c2830, #1c0910);
+}
+
+.event-card-front::before,
+.event-card-back::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(242,223,170,.35);
+  pointer-events: none;
+}
+
+.event-card-front h3,
+.event-card-front p,
+.event-card-front small,
+.event-card-front .event-icon {
+  position: relative;
+  z-index: 1;
+}
+
+.event-card-front .event-icon {
+  margin-bottom: 12px;
+  font-size: 2rem;
+}
+
+.event-card-front h3 {
+  margin: 8px 0;
+  color: var(--light-gold);
+  font-family: var(--display-font);
+  font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+  font-weight: 500;
+}
+
+.event-card-front p {
+  margin: 5px 0 14px;
+  color: var(--cream);
+  font-family: var(--tamil-font);
+  font-size: .95rem;
+}
+
+.event-card-front small {
+  color: var(--light-gold);
+  font-size: .75rem;
+  letter-spacing: .1em;
+}
+
+.event-card-back {
+  transform: rotateY(180deg);
+  justify-content: flex-start;
+  gap: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(circle at top, rgba(123,75,48,.3), transparent 50%),
+    linear-gradient(145deg, #4a1a29, #210b14 70%);
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+.back-ornament {
+  margin-bottom: 2px;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.event-card-back h3 {
+  margin: 3px 0;
+  color: var(--light-gold);
+  font-family: var(--display-font);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.event-card-back p {
+  margin: 2px 0;
+  line-height: 1.5;
+}
+
+.back-tamil,
+.back-tamil-description,
+.back-tamil-date,
+.back-tamil-time {
+  font-family: var(--tamil-font);
+}
+
+.back-tamil {
+  color: var(--light-gold);
+  font-size: .9rem;
+}
+
+.back-date,
+.back-time {
+  color: var(--cream);
+  font-size: .82rem;
+}
+
+.back-tamil-date,
+.back-tamil-time {
+  color: var(--muted-cream);
+  font-size: .78rem;
+}
+
+.back-description {
+  color: var(--muted-cream);
+  font-size: .8rem;
+}
+
+.back-tamil-description {
+  color: var(--muted-cream);
+  font-size: .78rem;
+}
+
+.back-venue {
+  margin-top: 5px !important;
+  color: var(--light-gold);
+  font-size: .8rem;
+}
+
+.back-pending {
+  color: var(--muted-cream);
+  font-family: var(--tamil-font);
+  font-size: .75rem;
+}
+
+.back-map {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--gold);
+  color: var(--light-gold);
+  font-family: var(--display-font);
+  font-size: .7rem;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+
+.back-map:hover {
+  color: var(--maroon);
+  background: var(--light-gold);
+}
+
+/* VENUE */
+
+.venue-card {
+  width: min(100%, 600px);
+  margin: 0 auto;
+  padding: 35px 22px;
+  border: 1px solid rgba(216,180,106,.65);
+  background: linear-gradient(145deg, rgba(75,28,39,.85), rgba(30,9,17,.9));
+  box-shadow: 0 15px 40px rgba(0,0,0,.25);
+  text-align: center;
+}
+
+.venue-icon {
+  color: var(--gold);
+  font-size: 2rem;
+}
+
+.venue-card h2 {
+  margin: 15px 0 8px;
+  color: var(--light-gold);
+  font-family: var(--display-font);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.venue-card > p {
+  margin: 7px 0;
+  color: var(--muted-cream);
+}
+
+.map-button {
+  margin-top: 22px;
+}
+
+/* FOOTER */
+
+.invitation-footer {
+  padding: 35px 10px 25px;
+  border-top: 1px solid rgba(216,180,106,.25);
+}
+
+.invitation-footer h2 {
+  color: var(--light-gold);
+  font-family: var(--display-font);
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 500;
+}
+
+.invitation-footer h3 {
+  color: var(--muted-cream);
+  font-size: .95rem;
+  font-weight: 400;
+}
+
+.invitation-footer > p {
+  color: var(--muted-cream);
+}
+
+.footer-names {
+  color: var(--light-gold) !important;
+  font-family: var(--display-font);
+  letter-spacing: .15em;
+}
+
+.invitation-footer small {
+  color: var(--gold);
+  letter-spacing: .15em;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .divine-cutout {
+    width: 27vw;
+    max-height: 48%;
+    opacity: .82;
+  }
+
+  .temple-welcome-content {
+    width: 94%;
+    padding: 30px 10px;
+  }
+
+  .temple-welcome-content h1 {
+    font-size: clamp(1.7rem, 8vw, 2.8rem);
+  }
+
+  .eyebrow {
+    font-size: .58rem;
+  }
+
+  .main-content {
+    width: min(100% - 22px, 600px);
+    padding-top: 45px;
+  }
+
+  .couple-names {
+    gap: 10px;
+  }
+
+  .couple-names h2 {
+    font-size: clamp(3.2rem, 13vw, 5rem);
+  }
+
+  .event-grid {
+    gap: 13px;
+  }
+
+  .event-card,
+  .event-card-inner {
+    min-height: 300px;
+  }
+
+  .event-card-front,
+  .event-card-back {
+    padding: 18px 12px;
+  }
+
+  .event-card-back h3 {
+    font-size: .9rem;
+  }
+
+  .back-date,
+  .back-time,
+  .back-venue {
+    font-size: .72rem;
+  }
+
+  .back-tamil,
+  .back-tamil-date,
+  .back-tamil-time,
+  .back-tamil-description {
+    font-size: .7rem;
+  }
+
+  .back-description {
+    font-size: .72rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .event-grid {
+    grid-template-columns: 1fr;
+    max-width: 330px;
+  }
+
+  .event-card,
+  .event-card-inner {
+    min-height: 310px;
+  }
+
+  .divine-cutout {
+    width: 24vw;
+    opacity: .65;
+  }
+
+  .welcome-description {
+    font-size: .9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================
+   LUXURY COUPLE WELCOME TYPOGRAPHY
+========================================= */
+
+.temple-welcome-content {
+  width: min(94%, 850px);
+  padding: 55px 24px;
+}
+
+.eyebrow {
+  font-size: clamp(.8rem, 1.5vw, 1rem);
+  letter-spacing: .25em;
+  margin-bottom: 24px;
+}
+
+.temple-welcome-content h1 {
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  letter-spacing: .13em;
+  line-height: 1.3;
+  margin: 20px 0;
+}
+
+.weds-text {
+  font-size: 1.15rem;
+  letter-spacing: .65em;
+  margin: 18px 0;
+}
+
+.temple-welcome-content .welcome-date {
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  margin-top: 30px;
+}
+
+.temple-welcome-content .gold-button {
+  font-size: .95rem;
+  padding: 16px 38px;
+  margin-top: 10px;
+}
+
+/* =========================================
+   MOBILE TYPOGRAPHY
+========================================= */
+
+@media (max-width: 700px) {
+  .temple-welcome-content {
+    width: 96%;
+    padding: 35px 12px;
+  }
+
+  .temple-welcome-content h1 {
+    font-size: clamp(2.1rem, 9vw, 3.5rem);
+    letter-spacing: .08em;
+  }
+
+  .eyebrow {
+    font-size: .68rem;
+    letter-spacing: .15em;
+  }
+
+  .weds-text {
+    font-size: 1rem;
+  }
+
+  .temple-welcome-content .welcome-date {
+    font-size: 1.25rem;
+  }
+}
+
+
+/* =========================================
+   FINAL LUXURY WELCOME TYPOGRAPHY
+========================================= */
+
+.temple-welcome-content h1 {
+  color: #FFF0E5;
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 600;
+  letter-spacing: .09em;
+  line-height: 1.35;
+  text-shadow: 0 3px 12px rgba(35, 8, 15, .9);
+}
+
+.eyebrow {
+  color: #E7B9B0;
+  font-size: clamp(.75rem, 1.5vw, .95rem);
+  letter-spacing: .2em;
+}
+
+.weds-text {
+  color: #DDA6A0;
+  font-size: 1.1rem;
+}
+
+.temple-welcome-content .welcome-date {
+  color: #F1D5C5;
+  font-size: 1.45rem;
+  letter-spacing: .22em;
+}
+
+.temple-welcome-content .gold-button {
+  background: linear-gradient(135deg, #E8B5AA, #C98583);
+  color: #35131C;
+  border: 1px solid #F4D7C9;
+}
+
+/* VINAYAGAR SCREEN */
+
+.tamil-blessing,
+.welcome-subtitle {
+  color: #FFF0E5;
+  font-size: 1.25rem;
+  text-shadow: 0 2px 8px rgba(0,0,0,.7);
+}
+
+.welcome-title {
+  color: #F0C2B7;
+  font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+}
+
+.welcome-description {
+  color: #F5E6DE;
+}
+
+.welcome-footer {
+  color: #E7B9B0;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .temple-welcome-content h1 {
+    font-size: clamp(2.2rem, 9vw, 3.5rem);
+    letter-spacing: .06em;
+  }
+
+  .temple-welcome-content .welcome-date {
+    font-size: 1.2rem;
+  }
+
+  .tamil-blessing,
+  .welcome-subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+
+/* WELCOME SMALL TEXT VISIBILITY FIX */
+
+.temple-welcome-content .eyebrow {
+  display: block;
+  color: #F7C6C0 !important;
+  font-family: "Cinzel", serif;
+  font-size: clamp(.95rem, 2vw, 1.2rem) !important;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.8;
+  text-shadow:
+    0 2px 5px #16070d,
+    0 0 12px rgba(0,0,0,.9);
+  margin-bottom: 25px;
+}
+
+.temple-welcome-content .weds-text {
+  display: block;
+  color: #F7C6C0 !important;
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.3rem, 3vw, 1.65rem) !important;
+  font-weight: 700;
+  letter-spacing: .55em;
+  text-shadow: 0 2px 8px rgba(0,0,0,.95);
+  margin: 20px 0;
+}
+
+@media (max-width: 700px) {
+  .temple-welcome-content .eyebrow {
+    font-size: .82rem !important;
+    letter-spacing: .1em;
+  }
+
+  .temple-welcome-content .weds-text {
+    font-size: 1.15rem !important;
+  }
+}
+
+
+/* WELCOME DATE — HIGH VISIBILITY */
+
+.temple-welcome-content .welcome-date {
+  display: block;
+  color: #FFE0D0 !important;
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.5rem, 3.5vw, 2rem) !important;
+  font-weight: 700;
+  letter-spacing: .25em;
+  margin-top: 30px;
+  text-shadow:
+    0 2px 5px #16070d,
+    0 0 14px rgba(0,0,0,.95);
+}
+
+.temple-welcome-content .welcome-date span {
+  color: #F0AFA5 !important;
+  padding: 0 10px;
+}
+
+@media (max-width: 700px) {
+  .temple-welcome-content .welcome-date {
+    font-size: 1.35rem !important;
+    letter-spacing: .15em;
+  }
+}
+
+
+/* =========================================
+   VINAYAGAR SCREEN — CONTRAST FIX
+========================================= */
+
+/* Tamil blessing */
+.vinayagar-screen .tamil-blessing {
+  color: #FFF8EE !important;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-shadow: 0 2px 8px #16070d;
+}
+
+/* Main heading */
+.vinayagar-screen .welcome-title {
+  color: #F6C8B9 !important;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  text-shadow: 0 2px 8px #16070d;
+}
+
+/* Tamil subtitle */
+.vinayagar-screen .welcome-subtitle {
+  color: #E8D8F0 !important;
+  font-size: 1.2rem;
+  text-shadow: 0 2px 8px #16070d;
+}
+
+/* English description */
+.vinayagar-screen .welcome-description {
+  color: #FFF5EA !important;
+  font-size: 1.08rem;
+  font-weight: 500;
+  text-shadow: 0 2px 6px #16070d;
+}
+
+/* Bottom blessing */
+.vinayagar-screen .welcome-footer {
+  color: #F6C8B9 !important;
+  font-size: 1.05rem;
+  text-shadow: 0 2px 8px #16070d;
+}
+
+/* Decorative symbols */
+.vinayagar-screen .welcome-decoration,
+.vinayagar-screen .ornament-divider {
+  color: #E8C7A9 !important;
+}
+
+/* Invitation button */
+.vinayagar-screen .invitation-button {
+  background: linear-gradient(135deg, #F6C8B9, #D99D9B);
+  color: #35131C;
+  border: 1px solid #FFF0E5;
+}
+
+.vinayagar-screen .button-tamil {
+  color: #35131C;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .vinayagar-screen .welcome-title {
+    font-size: 1.9rem;
+  }
+
+  .vinayagar-screen .tamil-blessing,
+  .vinayagar-screen .welcome-subtitle {
+    font-size: 1.08rem;
+  }
+}
+
+
+/* SECOND WELCOME SCREEN — BIGGER TYPOGRAPHY */
+
+.vinayagar-screen .tamil-blessing {
+  font-size: clamp(1.4rem, 2.8vw, 1.8rem) !important;
+  line-height: 1.8;
+}
+
+.vinayagar-screen .welcome-title {
+  font-size: clamp(2.5rem, 5.5vw, 3.5rem) !important;
+  line-height: 1.3;
+}
+
+.vinayagar-screen .welcome-subtitle {
+  font-size: clamp(1.3rem, 2.8vw, 1.7rem) !important;
+  line-height: 1.8;
+}
+
+.vinayagar-screen .welcome-description {
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem) !important;
+  line-height: 1.9;
+}
+
+.vinayagar-screen .welcome-footer {
+  font-size: clamp(1.1rem, 2vw, 1.3rem) !important;
+}
+
+@media (max-width: 700px) {
+  .vinayagar-screen .tamil-blessing {
+    font-size: 1.35rem !important;
+  }
+
+  .vinayagar-screen .welcome-title {
+    font-size: 2.4rem !important;
+  }
+
+  .vinayagar-screen .welcome-subtitle {
+    font-size: 1.3rem !important;
+  }
+
+  .vinayagar-screen .welcome-description {
+    font-size: 1.15rem !important;
+  }
+
+  .vinayagar-screen .welcome-footer {
+    font-size: 1.05rem !important;
+  }
+}
+
+
+/* =========================================
+   SECOND PAGE — LARGE PREMIUM TYPOGRAPHY
+========================================= */
+
+/* Tamil blessing */
+.vinayagar-screen .tamil-blessing {
+  color: #8B4057 !important;
+  font-size: clamp(1.6rem, 3vw, 2rem) !important;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(255,255,255,.8);
+  line-height: 1.9;
+}
+
+/* Main title */
+.vinayagar-screen .welcome-title {
+  color: #762B48 !important;
+  font-size: clamp(3rem, 6vw, 4rem) !important;
+  font-weight: 700;
+  text-shadow: 0 2px 5px rgba(255,255,255,.8);
+  line-height: 1.3;
+}
+
+/* Subtitle */
+.vinayagar-screen .welcome-subtitle {
+  color: #9A526A !important;
+  font-size: clamp(1.5rem, 3vw, 1.9rem) !important;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(255,255,255,.8);
+  line-height: 1.8;
+}
+
+/* Description */
+.vinayagar-screen .welcome-description {
+  color: #492333 !important;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem) !important;
+  font-weight: 600;
+  line-height: 2;
+  text-shadow: 0 1px 3px rgba(255,255,255,.7);
+}
+
+/* Footer */
+.vinayagar-screen .welcome-footer {
+  color: #8B4057 !important;
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem) !important;
+  font-weight: 700;
+}
+
+/* Button */
+.vinayagar-screen .invitation-button {
+  background: linear-gradient(135deg, #8B4057, #61263F) !important;
+  color: #FFF5EA !important;
+  border: 1px solid #E7B9B0;
+  font-size: 1.2rem;
+  padding: 16px 34px;
+}
+
+.vinayagar-screen .button-tamil {
+  color: #FFF5EA !important;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .vinayagar-screen .tamil-blessing {
+    font-size: 1.5rem !important;
+  }
+
+  .vinayagar-screen .welcome-title {
+    font-size: 2.8rem !important;
+  }
+
+  .vinayagar-screen .welcome-subtitle {
+    font-size: 1.45rem !important;
+  }
+
+  .vinayagar-screen .welcome-description {
+    font-size: 1.2rem !important;
+  }
+
+  .vinayagar-screen .welcome-footer {
+    font-size: 1.15rem !important;
+  }
+}
+
+
+/* FLIP CARD — PREMIUM FRAME SHAPE */
+
+.event-card {
+  border-radius: 16px !important;
+}
+
+.event-card-front,
+.event-card-back {
+  border-radius: 16px !important;
+  border: 1.5px solid rgba(216,180,106,.9);
+}
+
+.event-card-front::before,
+.event-card-back::before {
+  inset: 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(242,223,170,.5);
+}
+
+/* Keep card dimensions consistent */
+.event-card,
+.event-card-inner {
+  min-height: 285px;
+}
+
+
+/* =========================================
+   FIRST WELCOME SCREEN — BIGGER TEXT
+========================================= */
+
+.temple-welcome-content .eyebrow {
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem) !important;
+  letter-spacing: .17em;
+  margin-bottom: 28px;
+}
+
+.temple-welcome-content h1 {
+  font-size: clamp(3.3rem, 7vw, 4.8rem) !important;
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+
+.temple-welcome-content .weds-text {
+  font-size: clamp(1.5rem, 3vw, 1.9rem) !important;
+  letter-spacing: .6em;
+  margin: 22px 0;
+}
+
+.temple-welcome-content .welcome-date {
+  font-size: clamp(1.7rem, 3.5vw, 2.2rem) !important;
+  letter-spacing: .22em;
+  margin-top: 32px;
+}
+
+.temple-welcome-content .gold-button {
+  font-size: 1.1rem;
+  padding: 15px 32px;
+  margin-top: 22px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .temple-welcome-content .eyebrow {
+    font-size: .95rem !important;
+  }
+
+  .temple-welcome-content h1 {
+    font-size: 2.7rem !important;
+  }
+
+  .temple-welcome-content .weds-text {
+    font-size: 1.35rem !important;
+  }
+
+  .temple-welcome-content .welcome-date {
+    font-size: 1.55rem !important;
+  }
+}
+
+
+/* FIRST SCREEN — BIGGER CONTINUE BUTTON */
+
+.temple-welcome-content .gold-button {
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  padding: 18px 48px !important;
+  min-width: 190px;
+  min-height: 58px;
+  letter-spacing: .12em;
+  border-radius: 8px;
+  margin-top: 28px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+
+@media (max-width: 700px) {
+  .temple-welcome-content .gold-button {
+    font-size: 1.1rem !important;
+    padding: 15px 38px !important;
+    min-width: 170px;
+    min-height: 52px;
+  }
+}
+
+
+/* =========================================
+   FIRST PAGE — EXTRA LARGE PREMIUM TEXT
+========================================= */
+
+.temple-welcome-content .eyebrow {
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem) !important;
+  letter-spacing: .18em;
+  margin-bottom: 32px;
+}
+
+.temple-welcome-content h1 {
+  font-size: clamp(3.8rem, 7.5vw, 5.4rem) !important;
+  line-height: 1.35;
+  letter-spacing: .09em;
+  margin: 12px 0;
+}
+
+.temple-welcome-content .weds-text {
+  font-size: clamp(1.7rem, 3.5vw, 2.1rem) !important;
+  letter-spacing: .65em;
+  margin: 25px 0;
+}
+
+.temple-welcome-content .welcome-date {
+  font-size: clamp(1.9rem, 4vw, 2.5rem) !important;
+  letter-spacing: .25em;
+  margin-top: 35px;
+}
+
+.temple-welcome-content .gold-button {
+  font-size: 1.35rem !important;
+  padding: 20px 52px !important;
+  min-width: 210px;
+  min-height: 64px;
+  margin-top: 32px;
+}
+
+@media (max-width: 700px) {
+  .temple-welcome-content .eyebrow {
+    font-size: 1.05rem !important;
+  }
+
+  .temple-welcome-content h1 {
+    font-size: 2.9rem !important;
+  }
+
+  .temple-welcome-content .weds-text {
+    font-size: 1.5rem !important;
+  }
+
+  .temple-welcome-content .welcome-date {
+    font-size: 1.7rem !important;
+  }
+
+  .temple-welcome-content .gold-button {
+    font-size: 1.15rem !important;
+    padding: 16px 40px !important;
+  }
+}
+
+
+/* MURUGAN DIVINE BANNER */
+
+.murugan-banner {
+  width: min(100% - 30px, 650px);
+  margin: 0 auto 45px;
+  padding: 22px 18px;
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    rgba(75, 23, 39, .45),
+    rgba(22, 7, 13, .2)
+  );
+  border: 1px solid rgba(216,180,106,.65);
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+.murugan-image {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  max-height: 390px;
+  object-fit: contain;
+  margin: 0 auto;
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,.4));
+}
+
+.murugan-blessing {
+  margin: 18px 0 0;
+  color: #F2D9A0;
+  font-family: var(--tamil-font);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0,0,0,.6);
+}
+
+
+/* AI WEDDING PORTRAIT IMAGE */
+
+.wedding-portrait-image {
+  display: block;
+  width: min(100%, 420px);
+  max-height: 520px;
+  object-fit: contain;
+  margin: 0 auto 18px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+
+.couple-portrait-section {
+  text-align: center;
+}
+
+
+/* =========================================
+   FLIP CARDS — FRONT & BACK REFINEMENT
+========================================= */
+
+/* Equal card height */
+.event-card,
+.event-card-inner {
+  min-height: 355px !important;
+}
+
+/* Original premium frame */
+.event-card-front,
+.event-card-back {
+  border-radius: 12px !important;
+  border: 1.5px solid rgba(216,180,106,.9);
+  padding: 24px 22px !important;
+}
+
+/* Front image content */
+.event-card-front h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  line-height: 1.5;
+}
+
+.event-card-front p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.event-card-front small {
+  font-size: .85rem;
+}
+
+/* Back side spacing */
+.event-card-back {
+  gap: 10px !important;
+  justify-content: flex-start;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.event-card-back::-webkit-scrollbar {
+  display: none;
+}
+
+/* Back heading */
+.event-card-back h3 {
+  font-size: 1.2rem !important;
+  line-height: 1.5;
+}
+
+/* Back details */
+.event-card-back p {
+  line-height: 1.7 !important;
+}
+
+.back-tamil {
+  font-size: 1rem !important;
+}
+
+.back-date,
+.back-time {
+  font-size: .95rem !important;
+}
+
+.back-tamil-date,
+.back-tamil-time {
+  font-size: .9rem !important;
+}
+
+.back-description,
+.back-tamil-description {
+  font-size: .88rem !important;
+  line-height: 1.7 !important;
+}
+
+.back-venue {
+  font-size: .95rem !important;
+}
+
+.back-pending {
+  font-size: .9rem !important;
+}
+
+/* Map button */
+.back-map {
+  font-size: .8rem !important;
+  padding: 10px 16px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .event-card,
+  .event-card-inner {
+    min-height: 330px !important;
+  }
+
+  .event-card-front,
+  .event-card-back {
+    padding: 20px 16px !important;
+  }
+
+  .event-card-back h3 {
+    font-size: 1.05rem !important;
+  }
+}
+
+
+/* FIRST WELCOME SCREEN — DARK TEXT CONTRAST */
+
+.temple-welcome-content .eyebrow {
+  color: #713247 !important;
+  text-shadow: none !important;
+}
+
+.temple-welcome-content h1 {
+  color: #64243B !important;
+  text-shadow: 0 2px 3px rgba(255,255,255,.55) !important;
+}
+
+.temple-welcome-content .weds-text {
+  color: #A34D65 !important;
+  text-shadow: none !important;
+}
+
+.temple-welcome-content .welcome-date {
+  color: #713247 !important;
+  text-shadow: none !important;
+}
+
+.temple-welcome-content .welcome-date span {
+  color: #A34D65 !important;
+}
+
+.temple-welcome-content .gold-button {
+  background: linear-gradient(135deg, #8B4057, #64243B) !important;
+  color: #FFF5EA !important;
+  border: 1px solid #C58A83 !important;
+}
+
+
+/* FIRST PAGE — DIVINE TAMIL BLESSINGS */
+
+.temple-welcome-content .top-blessing,
+.temple-welcome-content .bottom-blessing {
+  color: #713247 !important;
+  font-family: var(--tamil-font);
+   font-size: clamp(1.5rem, 3vw, 1.9rem) !important;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-shadow: 0 1px 2px rgba(255,255,255,.7);
+  text-align: center;
+}
+
+
+/* MOVE TOP BLESSING UPWARD */
+
+.temple-welcome-content .top-blessing {
+  margin-top: -300px !important;
+  margin-bottom: 25px !important;
+  transform: translateY(-15px);
+}
+
+
+.temple-welcome-content .bottom-blessing {
+  margin: 25px 0 0;
+}
+
+@media (max-width: 700px) {
+  .temple-welcome-content .top-blessing,
+  .temple-welcome-content .bottom-blessing {
+    font-size: 1.15rem;
+  }
+}
+
+.temple-welcome-content .top-blessing {
+  transform: translateY(-150px) !important;
+}
+
+.temple-welcome-content .bottom-blessing {
+  position: relative;
+  top: 450px !important;
+}
+
+/* Vertical Rectangle Event Cards */
+
+.event-grid {
+  grid-template-columns: repeat(2, minmax(0, 300px));
+  justify-content: center;
+  gap: 28px;
+}
+
+.event-card {
+  width: 100%;
+}
+
+.event-card-inner {
+  width: 100%;
+  height: 430px !important;
+  min-height: 430px !important;
+}
+
+.event-card-front,
+.event-card-back {
+  height: 100%;
+  border-radius: 14px !important;
+}
+
+@media (max-width: 600px) {
+  .event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .event-card-inner {
+    height: 380px !important;
+    min-height: 380px !important;
+  }
+}
+
+/* FIX — FIRST WELCOME SCREEN VISIBILITY */
+#coupleWelcomeScreen {
+  display: none;
+}
+
+#coupleWelcomeScreen.active {
+  display: flex !important;
+}
+
+
+/* FIRST WELCOME SCREEN — POSITION CORRECTION */
+
+#coupleWelcomeScreen {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Centre portrait frame */
+#coupleWelcomeScreen .welcome-frame-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+}
+
+#coupleWelcomeScreen .welcome-frame {
+  width: auto;
+  height: 88svh;
+  max-width: 42vw;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Shiva and Parvati beside the frame */
+#coupleWelcomeScreen .divine-cutout {
+  position: absolute;
+  bottom: 0;
+  width: clamp(150px, 22vw, 310px);
+  height: 78svh;
+  max-height: 78svh;
+  object-fit: contain;
+  object-position: center bottom;
+  z-index: 2;
+  opacity: 1;
+}
+
+#coupleWelcomeScreen .shiva-cutout {
+  left: 5%;
+  right: auto;
+  animation: shivaArrive 2s ease-out both;
+}
+
+#coupleWelcomeScreen .parvati-cutout {
+  right: 5%;
+  left: auto;
+  animation: parvatiArrive 2s ease-out both;
+}
+
+@keyframes shivaArrive {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes parvatiArrive {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Text stays inside the centre frame */
+#coupleWelcomeScreen .temple-welcome-content {
+  position: relative;
+  z-index: 3;
+  width: min(34vw, 390px);
+  margin: 0;
+  padding: 30px 12px;
+  text-align: center;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .top-blessing {
+  margin: 0 0 18px !important;
+  transform: none !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .bottom-blessing {
+  position: static !important;
+  margin: 18px 0 0 !important;
+  transform: none !important;
+}
+
+/* Phone screens */
+@media (max-width: 700px) {
+  #coupleWelcomeScreen .welcome-frame {
+    height: 82svh;
+    max-width: 64vw;
+  }
+
+  #coupleWelcomeScreen .divine-cutout {
+    width: 24vw;
+    height: 55svh;
+    max-height: 55svh;
+  }
+
+  #coupleWelcomeScreen .shiva-cutout {
+    left: 0;
+  }
+
+  #coupleWelcomeScreen .parvati-cutout {
+    right: 0;
+  }
+
+  #coupleWelcomeScreen .temple-welcome-content {
+    width: 52vw;
+    padding: 20px 5px;
+  }
+
+  #coupleWelcomeScreen .temple-welcome-content h1 {
+    font-size: clamp(1rem, 4vw, 1.8rem);
+  }
+
+  #coupleWelcomeScreen .temple-welcome-content .top-blessing,
+  #coupleWelcomeScreen .temple-welcome-content .bottom-blessing {
+    font-size: clamp(.8rem, 3vw, 1.1rem) !important;
+  }
+}
+
+
+/* FRAME — BIGGER */
+#coupleWelcomeScreen .welcome-frame {
+  width: auto;
+  height: 98svh;
+  max-width: 50vw;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* SHIVA & PARVATI — BIGGER AND CLOSER */
+#coupleWelcomeScreen .divine-cutout {
+  position: absolute;
+  bottom: 0;
+  width: clamp(490px, 62vw, 780px);
+  height: 132svh;
+  max-height: 132svh;
+  object-fit: contain;
+  object-position: center bottom;
+  z-index: 2;
+  opacity: 1;
+}
+
+#coupleWelcomeScreen .shiva-cutout {
+  left: 17%;
+  right: auto;
+  animation: shivaArrive 5s ease-out both;
+}
+
+#coupleWelcomeScreen .parvati-cutout {
+  right: 17%;
+  left: auto;
+  animation: parvatiArrive 5s ease-out both;
+}
+
+
+/* =====================================
+   SCREEN 1 — RESTORE COMPLETE FRAME CONTENT
+   ===================================== */
+
+#coupleWelcomeScreen .temple-welcome-content {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: min(420px, 88vw) !important;
+  max-width: 88vw !important;
+  padding: 12px 16px !important;
+  margin: 0 !important;
+  gap: 0 !important;
+
+  text-align: center !important;
+  z-index: 3 !important;
+}
+
+/* Reset unwanted spacing and movement */
+#coupleWelcomeScreen .temple-welcome-content > * {
+  position: static !important;
+  transform: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Top and bottom Tamil blessings */
+#coupleWelcomeScreen .top-blessing,
+#coupleWelcomeScreen .bottom-blessing {
+  font-family: var(--tamil-font) !important;
+  font-size: clamp(14px, 1.5vw, 19px) !important;
+  line-height: 1.8 !important;
+  margin: 5px 0 10px !important;
+  white-space: nowrap !important;
+}
+
+/* Invitation heading */
+#coupleWelcomeScreen .eyebrow {
+  font-size: clamp(10px, 1.1vw, 14px) !important;
+  letter-spacing: .12em !important;
+  line-height: 1.6 !important;
+  margin: 5px 0 12px !important;
+}
+
+/* Couple names */
+#coupleWelcomeScreen .temple-welcome-content h1 {
+  font-size: clamp(23px, 2.6vw, 35px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: .05em !important;
+  margin: 5px 0 !important;
+  white-space: nowrap !important;
+}
+
+/* WEDS */
+#coupleWelcomeScreen .weds-text {
+  font-size: clamp(13px, 1.4vw, 18px) !important;
+  letter-spacing: .35em !important;
+  line-height: 1.5 !important;
+  margin: 7px 0 !important;
+}
+
+/* Date */
+#coupleWelcomeScreen .welcome-date {
+  font-size: clamp(16px, 1.8vw, 22px) !important;
+  letter-spacing: .12em !important;
+  line-height: 1.5 !important;
+  margin: 10px 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Divider */
+#coupleWelcomeScreen .ornament-divider {
+  margin: 8px auto !important;
+}
+
+/* Continue button */
+#coupleWelcomeScreen .gold-button {
+  min-height: 44px !important;
+  min-width: 150px !important;
+  padding: 10px 24px !important;
+  margin: 10px 0 !important;
+  font-size: 14px !important;
+}
+
+/* Mobile screen */
+@media (max-width: 700px) {
+  #coupleWelcomeScreen .temple-welcome-content {
+    width: min(340px, 88vw) !important;
+    padding: 10px 8px !important;
+  }
+
+  #coupleWelcomeScreen .temple-welcome-content h1 {
+    font-size: clamp(21px, 6vw, 27px) !important;
+  }
+
+  #coupleWelcomeScreen .eyebrow {
+    font-size: 10px !important;
+    letter-spacing: .08em !important;
+  }
+
+  #coupleWelcomeScreen .top-blessing,
+  #coupleWelcomeScreen .bottom-blessing {
+    font-size: 14px !important;
+  }
+}
+
+/* =========================================
+   SCREEN 1 — FINAL TEXT SIZE CORRECTION
+========================================= */
+
+.welcome-screen#coupleWelcomeScreen .temple-welcome-content {
+  width: min(500px, 42vw) !important;
+  padding: 18px 12px !important;
+  gap: 5px !important;
+  text-align: center !important;
+}
+
+/* Tamil blessings */
+.welcome-screen#coupleWelcomeScreen .top-blessing,
+.welcome-screen#coupleWelcomeScreen .bottom-blessing {
+  font-size: 22px !important;
+  line-height: 1.8 !important;
+  margin: 8px 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Invitation heading */
+.welcome-screen#coupleWelcomeScreen .eyebrow {
+  font-size: 17px !important;
+  line-height: 1.6 !important;
+  letter-spacing: .12em !important;
+  margin: 8px 0 14px !important;
+}
+
+/* Couple names */
+.welcome-screen#coupleWelcomeScreen .temple-welcome-content h1 {
+  font-size: 46px !important;
+  line-height: 1.25 !important;
+  letter-spacing: .06em !important;
+  margin: 8px 0 !important;
+  white-space: nowrap !important;
+}
+
+/* WEDS */
+.welcome-screen#coupleWelcomeScreen .weds-text {
+  font-size: 23px !important;
+  margin: 10px 0 !important;
+}
+
+/* Wedding date */
+.welcome-screen#coupleWelcomeScreen .welcome-date {
+  font-size: 27px !important;
+  line-height: 1.5 !important;
+  margin: 14px 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Continue button */
+.welcome-screen#coupleWelcomeScreen .gold-button {
+  font-size: 18px !important;
+  min-width: 190px !important;
+  min-height: 56px !important;
+  padding: 14px 30px !important;
+  margin: 12px 0 !important;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .welcome-screen#coupleWelcomeScreen .temple-welcome-content {
+    width: 54vw !important;
+    padding: 10px 4px !important;
+  }
+
+  .welcome-screen#coupleWelcomeScreen .top-blessing,
+  .welcome-screen#coupleWelcomeScreen .bottom-blessing {
+    font-size: 15px !important;
+  }
+
+  .welcome-screen#coupleWelcomeScreen .eyebrow {
+    font-size: 11px !important;
+  }
+
+  .welcome-screen#coupleWelcomeScreen .temple-welcome-content h1 {
+    font-size: 27px !important;
+  }
+
+  .welcome-screen#coupleWelcomeScreen .weds-text {
+    font-size: 17px !important;
+  }
+
+  .welcome-screen#coupleWelcomeScreen .welcome-date {
+    font-size: 20px !important;
+  }
+
+  .welcome-screen#coupleWelcomeScreen .gold-button {
+    font-size: 15px !important;
+    min-width: 145px !important;
+    min-height: 46px !important;
+  }
+}
+
+/* FIRST FRAME — BIGGER TEXT */
+
+#coupleWelcomeScreen .temple-welcome-content {
+  width: min(560px, 46vw) !important;
+  max-width: 560px !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .top-blessing,
+#coupleWelcomeScreen .temple-welcome-content .bottom-blessing {
+  font-size: clamp(20px, 2.2vw, 27px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .eyebrow {
+  font-size: clamp(17px, 1.8vw, 22px) !important;
+  line-height: 1.4 !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content h1 {
+  font-size: clamp(40px, 4.5vw, 58px) !important;
+  line-height: 1.12 !important;
+  font-weight: 600 !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .weds-text {
+  font-size: clamp(23px, 2.5vw, 30px) !important;
+  margin: 8px 0 !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .welcome-date {
+  font-size: clamp(27px, 3vw, 36px) !important;
+  line-height: 1.4 !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .gold-button {
+  font-size: clamp(19px, 2vw, 24px) !important;
+  padding: 13px 32px !important;
+}
+
+/* FIRST FRAME — EXTRA LARGE TEXT */
+
+#coupleWelcomeScreen .temple-welcome-content {
+  width: min(620px, 48vw) !important;
+  max-width: 620px !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .top-blessing,
+#coupleWelcomeScreen .temple-welcome-content .bottom-blessing {
+  font-size: clamp(23px, 2.5vw, 30px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .eyebrow {
+  font-size: clamp(19px, 2vw, 25px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content h1 {
+  font-size: clamp(46px, 5.2vw, 68px) !important;
+  line-height: 1.1 !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .weds-text {
+  font-size: clamp(27px, 2.8vw, 35px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .welcome-date {
+  font-size: clamp(31px, 3.4vw, 42px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .gold-button {
+  font-size: clamp(21px, 2.3vw, 27px) !important;
+  padding: 15px 38px !important;
+}
+
+/* FIRST FRAME — EXTRA EXTRA LARGE TEXT */
+
+#coupleWelcomeScreen .temple-welcome-content {
+  width: min(700px, 52vw) !important;
+  max-width: 700px !important;
+  gap: 4px !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .top-blessing,
+#coupleWelcomeScreen .temple-welcome-content .bottom-blessing {
+  font-size: clamp(26px, 2.8vw, 34px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .eyebrow {
+  font-size: clamp(22px, 2.4vw, 29px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content h1 {
+  font-size: clamp(54px, 6vw, 78px) !important;
+  line-height: 1.08 !important;
+  font-weight: 700 !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .weds-text {
+  font-size: clamp(32px, 3.4vw, 42px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .welcome-date {
+  font-size: clamp(38px, 4vw, 50px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .gold-button {
+  font-size: clamp(24px, 2.6vw, 31px) !important;
+  padding: 17px 44px !important;
+}
+
+/* FIRST FRAME — EXTRA LARGE TYPOGRAPHY */
+
+#coupleWelcomeScreen .temple-welcome-content {
+  width: min(780px, 58vw) !important;
+  max-width: 780px !important;
+  gap: 6px !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .top-blessing,
+#coupleWelcomeScreen .temple-welcome-content .bottom-blessing {
+  font-size: clamp(30px, 3.2vw, 40px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .eyebrow {
+  font-size: clamp(26px, 2.8vw, 34px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content h1 {
+  font-size: clamp(66px, 7vw, 92px) !important;
+  line-height: 1.05 !important;
+  font-weight: 700 !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .weds-text {
+  font-size: clamp(38px, 4vw, 50px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .welcome-date {
+  font-size: clamp(46px, 4.8vw, 60px) !important;
+}
+
+#coupleWelcomeScreen .temple-welcome-content .gold-button {
+  font-size: clamp(28px, 3vw, 36px) !important;
+  padding: 19px 50px !important;
+}
+
+/* ENLARGE THE ENTIRE FIRST FRAME TEXT BLOCK */
+
+#coupleWelcomeScreen .temple-welcome-content {
+  transform: translate(-50%, -50%) scale(1.25) !important;
+  transform-origin: center center !important;
+}
+
+/* MOVE BOTTOM BLESSING DOWN */
+
+#coupleWelcomeScreen .temple-welcome-content .bottom-blessing {
+  transform: translateY(95px) !important;
+}
