@@ -1842,3 +1842,12 @@ button {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* WELCOME SCREEN - TAMIL BLESSING COLOR FIX */
+
+.top-blessing,
+.bottom-blessing {
+  color: #4A202B !important;
+  text-shadow: none !important;
+}
