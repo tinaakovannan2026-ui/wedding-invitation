@@ -1013,7 +1013,7 @@ button {
     var(--event-image);
 
   background-position: center, center;
-  background-size: cover, contain;
+  background-size: cover;
   background-repeat: no-repeat, no-repeat;
 }
 
