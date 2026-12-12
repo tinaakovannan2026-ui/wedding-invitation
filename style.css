@@ -999,14 +999,22 @@ button {
 
   pointer-events: none;
 }
-
-/* Card front */
+/* Card front — FULL IMAGE / LOGO VISIBILITY */
 
 .event-card-front {
-  background:
-    linear-gradient(180deg, rgba(27,8,15,.3), rgba(27,8,15,.9)),
-    var(--event-image) center / cover no-repeat,
-    linear-gradient(135deg, #5c2830, #1c0910);
+  background-color: #210b14;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(27,8,15,.12),
+      rgba(27,8,15,.65)
+    ),
+    var(--event-image);
+
+  background-position: center, center;
+  background-size: cover, contain;
+  background-repeat: no-repeat, no-repeat;
 }
 
 .event-card-front h3,
