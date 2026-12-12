@@ -145,42 +145,42 @@ button {
 }
 
 /* ================================================
-   04. SHIVA & PARVATI
+   04. SHIVA & PARVATI — FIXED POSITION
 ================================================ */
 
 #coupleWelcomeScreen .divine-cutout {
   position: absolute;
   bottom: 0;
 
-  width: clamp(490px, 62vw, 780px);
-  height: 132svh;
-  max-height: 132svh;
+  width: clamp(300px, 35vw, 500px);
+  height: 92svh;
+  max-height: 92svh;
 
   object-fit: contain;
   object-position: center bottom;
 
   z-index: 2;
   opacity: 1;
+  pointer-events: none;
 }
 
 #coupleWelcomeScreen .shiva-cutout {
-  left: 17%;
+  left: 2%;
   right: auto;
-  animation: shivaArrive 3s ease-out both;
+  animation: shivaArrive 2s ease-out both;
 }
 
 #coupleWelcomeScreen .parvati-cutout {
-  right: 17%;
+  right: 2%;
   left: auto;
-  animation: parvatiArrive 3s ease-out both;
+  animation: parvatiArrive 2s ease-out both;
 }
 
 @keyframes shivaArrive {
   from {
-    transform: translateX(-100%);
+    transform: translateX(-50px);
     opacity: 0;
   }
-
   to {
     transform: translateX(0);
     opacity: 1;
@@ -189,10 +189,9 @@ button {
 
 @keyframes parvatiArrive {
   from {
-    transform: translateX(100%);
+    transform: translateX(50px);
     opacity: 0;
   }
-
   to {
     transform: translateX(0);
     opacity: 1;
